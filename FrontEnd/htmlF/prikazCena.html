@@ -1,0 +1,82 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta id="csrf" name="csrf-token" content="{{ csrf_token }}">
+    <link rel="stylesheet" href="{% static 'cssF/cene.css' %}">
+    <link rel="icon" href="{% static 'slike/tehnomanija.jpg' %}">
+    <title>TehnoCena | {{proizvodi.0.ImeProizvoda}}</title>
+</head>
+
+   
+     <div class="navigacioniMeni">
+        <div style="display: flex; align-items: center; gap: 0.4em;">
+
+            <img src="{% static 'slike/tehnomanija.jpg' %}" style="border-radius: 30px;">
+            <a href="/" style="text-decoration: none; color: inherit;"><h2 class="nmH2">TehnoCena</h2></a>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <img src="{% static 'slike/instagram(1).png' %}">
+            <img src="{% static 'slike/facebook.png' %}">
+            <img src="{% static 'slike/whatsapp.png' %}" style="color: aqua; fill: red;">
+            <img src="{% static 'slike/linkedin.png' %}">
+        </div>
+    </div>
+    
+    <div class="glavniDeo">
+    
+    <div class="update" style="width: 80%;">
+        <div style="display: flex; justify-content: space-between; width: 100%;">
+    <button class="prethodanTaster" id="prT" style="border: none;" >◀️</button>
+    <button class="updateTaster" onclick='dodajProizvod("{{proizvodi.0.LinkProizvoda}}")'>Ažuriraj</button>
+    
+    <button class="naredniTaster" id="slT" style="border: none;" >▶️</button>
+    </div>
+    
+    <div class="cekanjeZahteva" id="cekanjeZahteva">
+
+    <p id="display">⏳ Molimo sačekajte nekoliko sekundi ...</p>
+
+    </div>
+    </div>
+    <div class="nosacTabele" style="flex: 1;" >
+        <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
+            <thead>
+            <tr class="glavneKolone" >
+                <th style="background-color: white; "></th>
+                <th style="background-color: #183beb;">Ime Proizvoda</th>
+                <th style="background-color: #1d46f0;"  >Link Proizvoda</th>
+                <th style="background-color: #183beb;" >Cena (RSD)</th>
+                <th style="background-color: #1d46f0;">Stara Cena (RSD)</th>
+
+            </tr>
+            </thead>
+            <tbody>
+            {% for proizvod in proizvodi %}
+                <tr style="border-spacing: 0;">
+                    <td >{{proizvod.DatumPR}}</td>
+                    <td class="imePD"><div class="linkPD">{{proizvod.ImeProizvoda}}</div></td>
+                    <td ><div class="linkPD"><a href={{proizvod.LinkProizvoda}}>
+                        {{proizvod.LinkProizvoda}}</a></div></td>
+                    <td>{{proizvod.Cena}}</td>
+                    <td>{{proizvod.StCena}}</td>
+                    
+                </tr>
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+    </div>
+    </div>
+</div>
+
+    <br>
+    <script src="{% static 'index.js' %}"></script>
+    <script src="{% static 'JS/menjanjeStrana.js' %}"></script>
+</body>
+</html>

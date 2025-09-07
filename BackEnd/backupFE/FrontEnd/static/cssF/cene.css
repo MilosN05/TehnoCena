@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+* {
+    box-sizing: border-box;
+    font-family: "Montserrat";
+}
+body {
+    /* display: flex; */
+    margin: 0;
+    padding: 0;
+}
+
+
+
+.navigacioniMeni {
+    top: 0;
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+    background-color: #021542;
+    font-family: "Montserrat";
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    
+    padding-left: 1.6em;
+    padding-right: 1.6em;
+    /* gap: 20px; */
+    /* width: fit-content; */
+    /* gap: 50px; */
+}
+
+
+
+.nosacTabele {
+   width: 80%; 
+   display: flex; 
+   align-self: center;
+   justify-self: center;
+   margin-top: 2em;
+   overflow-x: auto;
+   
+}
+
+img {
+    width: 30px;
+    height: 30px;
+}
+
+th {
+    font-size: 1em;
+    width: 20%;
+    color: white;
+}
+
+
+.glavneKolone td {
+    color: white;
+}
+
+td {
+    height: 50px;
+    color: rgb(76, 74, 74);
+    border: 0.003em #f0f1f1 groove;
+}
+
+tbody tr td {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    
+    width: 20%;
+    
+    
+}
+
+
+
+.linkPD {
+    
+    overflow: hidden;
+    text-wrap: nowrap;
+    text-overflow: ellipsis;
+
+    
+       font-size: 0.7em;
+}
+
+.linkPD a {
+    text-decoration: none;
+}
+
+@media (max-width: 500px) {
+.navigacioniMeni {  
+        font-size: 0.8em;
+    }
+
+.nosacTabele {
+    width: 100%;
+}
+
+th {
+    font-size: 0.5em;
+    
+    
+}
+
+img {
+        width: 23px;
+    height: 23px;
+    }
+
+
+
+
+td {
+    font-size: 0.6em;
+}
+
+}

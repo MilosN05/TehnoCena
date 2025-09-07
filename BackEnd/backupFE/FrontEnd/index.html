@@ -1,0 +1,261 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'cssF/index.css'}">
+    <link rel="icon" href="slike/tehnomanija.jpg">
+    <title>TehnoCena: Praćenje cena sa Tehnomanije 
+    </title>
+</head>
+<body>
+    
+    <div class="navigacioniMeni">
+        <div style="display: flex; align-items: center; gap: 0.4em;">
+            
+            <img src="slike/tehnomanija.jpg" style="border-radius: 30px;">
+            <a href="index.html" style="text-decoration: none; color: inherit;"><h2 class="nmH2">TehnoCena</h2></a>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <img src="slike/instagram(1).png">
+            <img src="slike/facebook.png">
+            <img src="slike/whatsapp.png" style="color: aqua; fill: red;">
+            <img src="slike/linkedin.png">
+        </div>
+    </div>
+
+
+<div class="nosilacSearch">
+    <h2 style=" color: rgba(34, 32, 32, 0.862); margin-bottom: 0; font-size: 1em;">TehnoCena - Vaš Osmatrač cena</h2>
+    <div class="search">
+        <div class="searchDiv">
+        
+        <div >
+            <p style="color: white;">Unesite Željeni Proizvod</p>
+            <form action="POST">
+                <div style="display: flex; align-items: center;">
+                <img src="slike/search.png" style=" width: 1em; position: absolute;  height: 1em; margin-left: 0.8em;"> 
+                <input class="searchInput" style="
+                width: 100%;
+                height: 3em; 
+                border-radius: 1em;
+                 border-color: #f0f1f1; 
+                 outline: none;
+                 padding-left: 2.8em;
+                 " 
+                type="text" placeholder="Unesite Link Proizvoda">
+                </div>
+                <br>
+              
+                <input 
+                class="searchDivButton"
+                type="button" 
+                value="Pretraži" 
+                >
+                <br>
+                <div style=" text-align: justify;  font-size: 0.65em; color: gray;">
+                "Niste sigurni da li se cene smanjuju ili pak povećavaju ?
+                    Dovoljno je da pronađete proizvod koji Vas interesuje,
+                    pronađete mu link i unesete u gore predviđeno polje.
+                    Nakon pritiskanja tastera Pretraži, cena će biti zabeležena
+                    u našu bazu podataka kojoj možete pristupiti u svakom trenutku!
+                </div>
+ 
+
+            
+            </form>
+        </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="containerP" >
+        <div class="proizvod">
+            <p class="prNaslovT">TEHNOMANIJA</p>
+            <div>
+            <img src="https://www.tehnomanija.rs/media/catalog/product/cache/8b9255cfba01da396f2f934dc759f41d/1/2/1201486-1_99709b1d-5168-4fc8-a43d-655fcf50ef0c.jpeg">
+            <p class="imeP">PROIZVOD 1</p>
+                <div class="prCena">
+                    
+                    <s><p class="cena">10.400,00 RSD</p></s>
+                    <p class="cena" style="font-size: 1.3em; color: black;">8.500,00 RSD</p>
+                </div>
+            </div>
+        </div>
+        <div class="proizvod" >
+            <p class="prNaslovT">TEHNOMANIJA</p>
+            <div>
+            <img src="https://www.tehnomanija.rs/media/catalog/product/cache/8b9255cfba01da396f2f934dc759f41d/1/2/1201486-1_99709b1d-5168-4fc8-a43d-655fcf50ef0c.jpeg">
+            </div>
+            <p class="imeP">PROIZVOD 1</p>
+                <div class="prCena">
+                    
+                    <s><p class="cena">10.400,00 RSD</p></s>
+                    <p class="cena" style="font-size: 1.3em; color: black;">8.500,00 RSD</p>
+                </div>
+        </div>
+        <div class="proizvod" >
+            <p class="prNaslovT">TEHNOMANIJA</p>
+            <div>
+            <img src="https://www.tehnomanija.rs/media/catalog/product/cache/8b9255cfba01da396f2f934dc759f41d/1/2/1201486-1_99709b1d-5168-4fc8-a43d-655fcf50ef0c.jpeg">
+            </div>
+            <p class="imeP">PROIZVOD 1</p>
+                <div class="prCena">
+                    
+                    <s><p class="cena">10.400,00 RSD</p></s>
+                    <p class="cena" style="font-size: 1.3em; color: black;">8.500,00 RSD</p>
+                </div>
+        </div>
+        <div class="proizvod" >
+            <p class="prNaslovT">TEHNOMANIJA</p>
+            <div>
+            <img src="https://www.tehnomanija.rs/media/catalog/product/cache/8b9255cfba01da396f2f934dc759f41d/1/2/1201486-1_99709b1d-5168-4fc8-a43d-655fcf50ef0c.jpeg">
+            </div>
+            <p class="imeP">PROIZVOD 1</p>
+                <div class="prCena">
+                    
+                    <s><p class="cena">10.400,00 RSD</p></s>
+                    <p class="cena" style="font-size: 1.3em; color: black;">8.500,00 RSD</p>
+                </div>
+        </div>
+        <div class="proizvod" >
+            <p class="prNaslovT">TEHNOMANIJA</p>
+            <div>
+            <img src="https://www.tehnomanija.rs/media/catalog/product/cache/8b9255cfba01da396f2f934dc759f41d/1/2/1201486-1_99709b1d-5168-4fc8-a43d-655fcf50ef0c.jpeg">
+            </div>
+            <p class="imeP">PROIZVOD 1</p>
+                <div class="prCena">
+                    
+                    <s><p class="cena">10.400,00 RSD</p></s>
+                    <p class="cena" style="font-size: 1.3em; color: black;">8.500,00 RSD</p>
+                </div>
+        </div>
+        <div class="proizvod" >
+            <p class="prNaslovT">TEHNOMANIJA</p>
+            <div>
+            <img src="https://www.tehnomanija.rs/media/catalog/product/cache/8b9255cfba01da396f2f934dc759f41d/1/2/1201486-1_99709b1d-5168-4fc8-a43d-655fcf50ef0c.jpeg">
+            </div>
+            <p class="imeP">PROIZVOD 1</p>
+                <div class="prCena">
+                    
+                    <s><p class="cena">10.400,00 RSD</p></s>
+                    <p class="cena" style="font-size: 1.3em; color: black;">8.500,00 RSD</p>
+                </div>
+        </div>
+        <div class="proizvod" >
+            <p class="prNaslovT">TEHNOMANIJA</p>
+            <div>
+            <img src="https://www.tehnomanija.rs/media/catalog/product/cache/8b9255cfba01da396f2f934dc759f41d/1/2/1201486-1_99709b1d-5168-4fc8-a43d-655fcf50ef0c.jpeg">
+            </div>
+            <p class="imeP">PROIZVOD 1</p>
+                <div class="prCena">
+                    
+                    <s><p class="cena">10.400,00 RSD</p></s>
+                    <p class="cena" style="font-size: 1.3em; color: black;">8.500,00 RSD</p>
+                </div>
+        </div>
+        <div class="proizvod" >
+            <p class="prNaslovT">TEHNOMANIJA</p>
+            <div>
+            <img src="https://www.tehnomanija.rs/media/catalog/product/cache/8b9255cfba01da396f2f934dc759f41d/1/2/1201486-1_99709b1d-5168-4fc8-a43d-655fcf50ef0c.jpeg">
+            </div>
+            <p class="imeP">PROIZVOD 1</p>
+                <div class="prCena">
+                    
+                    <s><p class="cena">10.400,00 RSD</p></s>
+                    <p class="cena" style="font-size: 1.3em; color: black;">8.500,00 RSD</p>
+                </div>
+        </div>
+        
+    </div>
+
+    <div class="SVE" style="
+    width: 70%; 
+    margin-top: 1em;
+    padding: 1em;
+    display: flex;
+    justify-self: center; 
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(245, 246, 247);
+     border: rgb(243, 243, 243) 2px groove;
+    border-radius: 0.5em;">
+    <a href="htmlF/prikazProizvoda.html"><p style="margin: 0; color: rgb(32, 80, 121);  ">POGLEDAJ NAJBOLJE PONUDE !</p></a>
+    
+</div>
+<br><br>
+    <div class="oAplikaciji">
+        <div style="
+    width: 70%; 
+    margin-top: 1em;
+    padding: 1em;
+    display: flex;
+    justify-self: center; 
+    justify-content: flex-start;
+    align-items: center;
+     border: rgb(217, 217, 218) 1px groove;
+    border-radius: 0.5em;">
+    <p style="margin: 0; font-size: 1.5em; font-weight: bold;">O TehnoCeni</p>
+    </div>
+    <div style="
+    width: 70%; 
+    margin-top: 1em;
+    display: flex;
+    justify-self: center; 
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: center;
+    " >
+
+        <div class="oAP" >
+        <p class="oAP-T">Benefiti</p>
+        <ul style="display: flex; flex-direction: column; gap: 0.3em;">
+        <li>Dobijte predstavu o istorijskoj prodajnoj ceni proizvoda.</li>
+         <li> Ovo vam može pomoći da odlučite da li je trenutna cena opravdana ili ne.</li> 
+<li>Može vam pomoći da identifikujete obrasce cena tokom određenog vremenskog perioda kako biste mogli unapred da planirate kupovinu.</li> 
+    <li> Možete predvideti buduće cene proizvoda na osnovu istorijskog kretanja</p></li> 
+</ul>
+        </div>
+        <div class="oAP">
+        <p class="oAP-T">Šta je "TehnoCena" ?</p>
+        <p>Istorija cena je besplatan alat za praćenje cena. Ovaj alat vam pomaže da pronađete informacije o istorijskim cenama proizvoda. Uz Istoriju cena možete pronaći najnižu ikada onlajn cenu proizvoda koji želite. Ovaj alat prikazuje istorijske promene cena proizvoda u obliku interaktivnih grafičkih grafikona. Ovaj alat vam pomaže da pronađete najbolji raspon cena za kupovinu proizvoda.</p>
+        </div>
+        <div class="oAP">
+        <p class="oAP-T">Ukratko o mogućnostima i radu aplikacije</p>
+        <p>
+            Aplikacija Istorija cena vam donosi besplatan alat pod nazivom „Istorija cena“. Ovaj alat vam pomaže da pronađete informacije o istorijskim cenama i grafikone za milione proizvoda. Ovaj alat vam takođe pruža detalje o najnižim, prosečnim i najvišim cenama proizvoda.
+        </p>
+        </div>
+        
+        
+    </div>
+   
+
+    <div class="cFooter" style="margin-top: 4em;">
+    <div class="footer">
+        <div style="display: flex; align-items: center; gap: 0.4em;">
+            
+            <img src="../slike/tehnomanija.jpg" style="border-radius: 30px;">
+            <a href="../index.html" style="text-decoration: none; color: inherit;"><h2 class="nmH2">TehnoCena</h2></a>
+        </div>
+        <div class="textFooter" >
+            <div class="NaptextFooter" >
+                <p style="margin: 0.5em;">NAPOMENA</p>
+            </div>
+            <p style="font-size: 0.8em; ">*Cena, troškovi dostave i ponuda zavise od lokacije, prodavca i tipa naloga. Pročitajte naše odricanje odgovornosti o ceni koju prikazujemo.
+Ponude objavljene ovde su samo u informativne svrhe i korisnik koji obavlja transakciju treba pažljivo da pročita informacije i uslove i odredbe ponude na veb-sajtu/prodavnici stvarne ponude pre nego što izvrši bilo kakvu transakciju. Ponude objavljene ovde su samo informacije i ne predstavljaju nikakvo zakonsko ugovorno pravo za korisnika i korisnik ih ne može koristiti u pravne svrhe.
+Svi logotipi i nazivi brendova su vlasništvo njihovih poštovanih vlasnika. Pročitajte celokupno odricanje odgovornosti o svojstvima
+Istorija cena može biti nadoknađena ako potrošači odluče da koriste neke od linkova koji se nalaze u sadržaju na ovom sajtu i generišu prodaju, potencijalne klijente, registracije, pridruživanje ili bilo koju drugu radnju na trgovačkoj platformi. </p>
+        </div>
+
+        
+    </div>
+    <div class="pFooter">
+            <p style="margin:0; text-align: center;">© 2025 TehnoCena. Sva prava zadržana.</p>
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>

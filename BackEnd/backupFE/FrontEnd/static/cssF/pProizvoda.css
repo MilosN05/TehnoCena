@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: "Montserrat";
+    margin: 0;
+    padding: 0;
+}
+
+.navigacioniMeni {
+    top: 0;
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+    background-color: #021542;
+    font-family: "Montserrat";
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-left: 1.6em;
+    padding-right: 1.6em;
+    /* gap: 20px; */
+    /* width: fit-content; */
+    /* gap: 50px; */
+}
+
+.footer {
+    background-color: #021542;
+    /* padding-left: 2em;
+    padding-right: 2em; */
+    display: flex;
+    justify-content: space-evenly;
+    text-align:center;
+   padding-top: 2em;
+   padding-bottom: 2em;
+    color: white;
+    letter-spacing: 1.3px;
+    
+    
+}
+
+.textFooter {width: 50%; display: flex; flex-direction: column; gap: 0.5em; align-items: center;}
+.pFooter {
+    
+    
+    background-color: orange;
+    padding-top: 1em;
+    padding-bottom: 1em;
+    color: black;
+}
+
+
+.NaptextFooter {
+background-color: orange; width: 20%; display: flex;  justify-content: center; border-radius: 2em; 
+}
+img {
+    width: 30px;
+    height: 30px;
+}
+
+
+
+.containerP {
+ 
+    width: 70%;  
+    display: flex; 
+    justify-self: 
+    center; 
+    gap: 1em; 
+    margin-top: 1em;
+    flex-wrap: wrap;
+    justify-content: center;
+    
+}
+
+.containerP .proizvod:nth-child(9){
+    display: none;
+
+}
+
+.proizvod img {
+    width: 10em;
+    height: 10em;
+}
+
+
+.proizvod {
+    padding: 0.8em;
+        border-radius: 21px;
+    border:1px groove rgb(217, 217, 218);
+    box-shadow: 0 0.05em 0.7em rgba(181, 183, 186, 0.3);
+     transition:  border-color 0.8s ease-in-out;
+}
+.proizvod:hover {
+   
+    border-color:  #a1a2a3;
+    border-style: groove;
+}
+.proizvod div.prCena {
+    display: flex; 
+    flex-direction: column;
+    
+    color: #6c757d; 
+    justify-content: space-around;
+    gap: 2px;
+    font-size: 0.8em;
+}
+.proizvod p.imeP {
+    font-size: 0.8rem; text-align: left; color: #4b5156;
+}
+
+.proizvod p.prNaslovT {
+    font-size: 0.8rem; text-align: right; color: #021542; font-weight: bold;
+}
+
+
+.cena {
+    margin: 0;
+}
+
+@media (max-width: 500px) {
+.navigacioniMeni {  
+        font-size: 0.8em;
+    }
+
+    .containerP {
+        width: 100%;
+        
+    }
+
+.proizvod img {
+        width: 7em;
+        height: 7em;
+    }
+
+img {
+        width: 23px;
+    height: 23px;
+    }
+
+.footer {
+    padding-top: 0;
+    gap: 2em;
+    flex-direction: column;
+    align-items: center;
+    text-align:center;
+}
+
+.textFooter {
+    width: 80%;
+}
+
+.NaptextFooter {
+    width: 60%;
+}
+}
+

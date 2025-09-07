@@ -1,0 +1,291 @@
+{% load static %}                                                                                                                         
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta id="csrf" name="csrf-token" content="{{ csrf_token }}">
+    <link rel="stylesheet" href="{% static 'index.css'%}" />
+    <link rel="icon" href="{% static 'slike/tehnomanija.jpg'%}" />
+    
+    <title>TehnoCena: Praćenje cena sa Tehnomanije</title>
+  </head>
+  <body>
+    <div class="cekanjeZahteva" id="cekanjeZahteva">
+      <p id="display">⏳ Molimo sačekajte nekoliko sekundi ...</p>
+    </div>
+
+    <div class="ostatak" id="ostatak">
+      <div class="navigacioniMeni">
+        <div style="display: flex; align-items: center; gap: 0.4em">
+          <img
+            src="{% static 'slike/tehnomanija.jpg' %}"
+            style="border-radius: 30px"
+          />
+          <a href="/" style="text-decoration: none; color: inherit"
+            ><h2 class="nmH2">TehnoCena</h2></a
+          >
+        </div>
+        <div style="display: flex; gap: 10px">
+          <img src="{% static 'slike/instagram(1).png' %}" />
+          <img src="{% static 'slike/facebook.png' %}" />
+          <img
+            src="{% static 'slike/whatsapp.png' %}"
+            style="color: aqua; fill: red"
+          />
+          <img src="{% static 'slike/linkedin.png' %}" />
+        </div>
+      </div>
+
+      <div
+        class="glavniDeo"
+        style="display: flex; flex-direction: column; align-items: center"
+      >
+        <div class="nosilacSearch">
+          <h2
+            style="
+              color: rgba(34, 32, 32, 0.862);
+              margin-bottom: 0;
+              font-size: 1em;
+            "
+          >
+            TehnoCena - Vaš Osmatrač cena
+          </h2>
+          <div class="search">
+            <div class="searchDiv">
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: center;
+                  align-items: center;
+                  justify-items: center;
+                "
+              >
+                <p style="color: white">Unesite Željeni Proizvod</p>
+                <form method="POST" action="/pretragaProizvoda/">
+                  {% csrf_token %}
+                  <div style="display: flex; align-items: center">
+                    <img
+                      src="{% static 'slike/search.png' %}"
+                      style="
+                        width: 1em;
+                        position: absolute;
+                        height: 1em;
+                        margin-left: 0.8em;
+                      "
+                    />
+                    <input
+                      class="searchInput"
+                      id="pretraga"
+                      pattern="https://.*"
+                      name="pretraga"
+                      style="
+                        width: 100%;
+                        height: 3em;
+                        border-radius: 1em;
+                        border-color: #f0f1f1;
+                        outline: none;
+                        padding-left: 2.8em;
+                      "
+                      type="text"
+                      placeholder="Unesite Link Proizvoda"
+                    />
+                  </div>
+
+                  <br />
+                  <div
+                    style="width: 100%; display: flex; justify-content: center"
+                  >
+                    <input
+                      id="potvrdiSlanje"
+                      class="searchDivButton"
+                      type="button"
+                      onclick="ucitajProizvod()"
+                      value="Pretraži"
+                    />
+                  </div>
+                  <br />
+                  <div
+                    style="text-align: justify; font-size: 0.65em; color: gray"
+                  >
+                    "Niste sigurni da li se cene smanjuju ili pak povećavaju ?
+                    Dovoljno je da pronađete proizvod koji Vas interesuje,
+                    pronađete mu link i unesete u gore predviđeno polje. Nakon
+                    pritiskanja tastera Pretraži, cena će biti zabeležena u našu
+                    bazu podataka kojoj možete pristupiti u svakom trenutku!
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="containerP">
+          {% for proizvod in proizvodi %}
+          <div
+            class="proizvod"
+            onclick="pronadjiUcitan('{{proizvod.LinkProizvoda}}')"
+          >
+            <p class="prNaslovT">TEHNOMANIJA</p>
+            <div
+              style="display: flex; flex-direction: column; align-items: center"
+            >
+              <img src="{{proizvod.LinkThumbnaila}}" />
+            </div>
+            <p class="imeP">{{proizvod.ImeProizvoda}}</p>
+
+            <div class="prCena">
+              <s><p class="cena">{{proizvod.StCena}}</p></s>
+              <p class="cena" style="font-size: 1.3em; color: black">
+                {{proizvod.Cena}}
+              </p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div
+          class="SVE"
+          style="
+            width: 70%;
+            margin-top: 1em;
+            padding: 1em;
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(245, 246, 247);
+            border: rgb(243, 243, 243) 2px groove;
+            border-radius: 0.5em;
+          "
+        >
+          <a href="/ponuda"
+            ><p style="margin: 0; color: rgb(32, 80, 121)">
+              POGLEDAJ VIŠE !
+            </p></a
+          >
+        </div>
+      </div>
+      <br /><br />
+      <div
+        class="oAplikaciji"
+        style="display: flex; flex-direction: column; align-items: center"
+      >
+        <div
+          style="
+            width: 70%;
+            margin-top: 1em;
+            padding: 1em;
+            display: flex;
+
+            justify-content: flex-start;
+            align-items: center;
+            border: rgb(217, 217, 218) 1px groove;
+            border-radius: 0.5em;
+          "
+        >
+          <p style="margin: 0; font-size: 1.5em; font-weight: bold">
+            O TehnoCeni
+          </p>
+        </div>
+        <div
+          style="
+            width: 70%;
+            margin-top: 1em;
+            display: flex;
+
+            justify-content: flex-start;
+            flex-direction: column;
+            align-items: center;
+          "
+        >
+          <div class="oAP">
+            <p class="oAP-T">Benefiti</p>
+            <ul style="display: flex; flex-direction: column; gap: 0.3em">
+              <li>
+                Steknite predstavu o hronološkoj prodajnoj ceni proizvoda.
+              </li>
+              <li>
+                Ovo Vam može pomoći da odlučite da li je trenutna cena opravdana
+                ili ne.
+              </li>
+              <li>
+                Može Vam pomoći da identifikujete obrasce cena tokom određenog
+                vremenskog perioda kako biste mogli unapred da planirate
+                kupovinu.
+              </li>
+              <li>
+                Možete predvideti buduće cene proizvoda na osnovu kretanja cena
+                kroz datume.
+              </li>
+            </ul>
+          </div>
+          <div class="oAP">
+            <p class="oAP-T">Šta je "TehnoCena" ?</p>
+            <p>
+              TehnoCena je besplatan alat za analizu cena. Može Vam pomaći da
+              pronađete informacije o prethodnim cenama proizvoda. Uz TehnoCenu
+              možete steći uvid u vladajuću stopu inflacije Republike Srbije.
+              Sve promene prikazuje u tabelama. Ovaj alat vam pomaže da
+              pronađete najbolji raspon cena za kupovinu proizvoda.
+            </p>
+          </div>
+          <div class="oAP">
+            <p class="oAP-T">Ukratko o karakteristikama i radu aplikacije</p>
+            <p>
+              - Sistem pretrage je taj koji unosi podatke o traženom proizvodu,
+              on je taj koji proverava da li je taj proizvod već zabeležen, on
+              je taj koji Vas upućuje na tabele sa cenama.<br /><br />
+              - Ažuriranje je moguće izvršiti na svakih sedam dana, odnosno ako
+              je jedna osoba ažurirala danas, niko neće moći ažurirati sve do
+              isteka vremenskog ograničenja.<br /><br />
+              - Cenama proizvoda uvek pristupate putem linka u prostoru za
+              pretragu, nezavisno da li proizvod postoji ili ne postoji u
+              bazi.<br /><br />
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cFooter" style="margin-top: 4em; bottom: 0">
+      <div class="footer">
+        <div style="display: flex; align-items: center; gap: 0.4em">
+          <img
+            src="{% static 'slike/tehnomanija.jpg' %}"
+            style="border-radius: 30px"
+          />
+          <a href="/" style="text-decoration: none; color: inherit"
+            ><h2 class="nmH2">TehnoCena</h2></a
+          >
+        </div>
+        <div class="textFooter">
+          <div class="NaptextFooter">
+            <p style="margin: 0.5em">NAPOMENA</p>
+          </div>
+          <p style="font-size: 0.8em">
+            *Cena, troškovi dostave i ponuda mogu zavisiti od lokacije i tipa
+            naloga. Ponude objavljene ovde su samo u informativne svrhe i
+            korisnik koji izvršava transakciju treba pažljivo da pročita
+            informacije i uslove i odredbe ponude na veb-sajtu/prodavnici
+            stvarne ponude pre nego što kreira bilo kakvu transakciju. Ponude
+            objavljene ovde su samo informacije i ne predstavljaju nikakvo
+            zakonsko ugovorno pravo za korisnika i korisnik ih ne može koristiti
+            u pravne svrhe. Svi logotipi i nazivi brendova su vlasništvo
+            njihovih uvaženih vlasnika. Pročitajte celokupno odricanje
+            odgovornosti. Ako odlučite da koristite neke od linkova koji se
+            nalaze u sadržaju na ovom sajtu za bilo kakve radnje na trgovačkoj
+            platformi, to isključivo vršite na sopstveni rizik.
+          </p>
+        </div>
+      </div>
+      <div class="pFooter">
+        <p style="margin: 0; text-align: center">
+          © 2025 TehnoCena. Sva prava zadržana.
+        </p>
+      </div>
+    </div>
+    <script src="{% static 'index.js' %}"></script>
+  </body>
+</html>

@@ -1,0 +1,266 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  box-sizing: border-box;
+  font-family: "Montserrat";
+}
+body {
+  margin: 0;
+  padding: 0;
+  animation: slideS ease-in-out 0.9s normal;
+}
+
+@keyframes slideS {
+  0% {
+    margin-right: 50%;
+  }
+
+  50% {
+    margin-right: 20%;
+  }
+
+  100% {
+    margin-right: 0%;
+  }
+}
+
+img {
+  width: 30px;
+  height: 30px;
+}
+
+input {
+  border-style: groove;
+}
+
+.navigacioniMeni {
+  top: 0;
+  border-bottom-left-radius: 3px;
+  border-bottom-right-radius: 3px;
+  background-color: #021542;
+  font-family: "Montserrat";
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-left: 1.6em;
+  padding-right: 1.6em;
+  /* gap: 20px; */
+  /* width: fit-content; */
+  /* gap: 50px; */
+}
+.footer {
+  background-color: #021542;
+  /* padding-left: 2em;
+    padding-right: 2em; */
+  display: flex;
+  justify-content: space-evenly;
+  text-align: center;
+  padding-top: 2em;
+  padding-bottom: 2em;
+  color: white;
+  letter-spacing: 1.3px;
+}
+
+.textFooter {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  align-items: center;
+}
+.pFooter {
+  background-color: orange;
+  padding-top: 1em;
+  padding-bottom: 1em;
+  color: black;
+}
+
+.NaptextFooter {
+  background-color: orange;
+  width: 200px;
+  display: flex;
+  justify-content: center;
+  border-radius: 2em;
+}
+
+.search {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #021542;
+  margin-top: 2em;
+  width: 70%;
+  padding-top: 2em;
+  padding-bottom: 2em;
+  border-radius: 2em;
+}
+
+.searchDiv {
+  width: 40%;
+}
+
+.nosilacSearch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.containerP {
+  width: 70%;
+  display: flex;
+  justify-self: center;
+  gap: 1em;
+  margin-top: 1em;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.proizvod img {
+  width: 10em;
+  height: 10em;
+}
+
+.proizvod {
+  width: 13em;
+  text-wrap: pretty;
+  padding: 0.8em;
+  border-radius: 21px;
+  border: 1px groove rgb(217, 217, 218);
+  box-shadow: 0 0.05em 0.7em rgba(181, 183, 186, 0.3);
+  transition: border-color 0.8s ease-in-out;
+}
+.proizvod:hover {
+  border-color: #a1a2a3;
+  border-style: groove;
+}
+.proizvod div.prCena {
+  display: flex;
+  flex-direction: column;
+
+  color: #6c757d;
+  justify-content: space-around;
+  gap: 2px;
+  font-size: 0.8em;
+}
+.proizvod p.imeP {
+  font-size: 0.8rem;
+  text-align: left;
+  color: #4b5156;
+}
+
+.proizvod p.prNaslovT {
+  font-size: 0.8rem;
+  text-align: right;
+  color: #021542;
+  font-weight: bold;
+}
+
+.cena {
+  margin: 0;
+}
+
+.oAP {
+  width: 100%;
+  display: flex;
+  justify-content: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.oAP p.oAP-T {
+  display: flex;
+  justify-content: flex-start;
+  color: #021542;
+  margin: 0.2em;
+  font-weight: bold;
+}
+
+.searchInput:hover {
+  box-shadow: 0 0.1em 2em rgba(0, 102, 255, 0.3);
+}
+
+.searchDivButton {
+  background-color: #ffca06;
+  border: none;
+  width: 8em;
+  height: 3em;
+  font-weight: bold;
+  border-radius: 10px;
+  transition: background-color 0.3s ease-in-out;
+}
+.searchDivButton:hover {
+  background-color: #0d48d2;
+
+  color: white;
+}
+
+.SVE {
+  box-shadow: 0 0.05em 0.7em rgba(181, 183, 186, 0.3);
+}
+
+a {
+  text-decoration: none;
+}
+
+.cekanjeZahteva {
+  display: none;
+  /* background-color: red; */
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 2em;
+
+  margin: 0;
+  text-wrap: balance;
+  height: 100vh;
+}
+/* .ostatak {
+    display: none;
+} */
+
+@media (width>2048px) {
+  .glavniDeo {
+    min-height: 100dvh;
+  }
+}
+
+@media (width<700px) {
+  .cekanjeZahteva {
+    font-size: 1em;
+  }
+}
+@media (max-width: 500px) {
+  .searchDiv {
+    width: 80%;
+  }
+  .navigacioniMeni {
+    font-size: 0.8em;
+  }
+
+  .containerP {
+    width: 100%;
+  }
+
+  img {
+    width: 23px;
+    height: 23px;
+  }
+
+  .footer {
+    padding-top: 0;
+    gap: 2em;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .textFooter {
+    width: 80%;
+  }
+
+  .NaptextFooter {
+    width: 300px;
+  }
+}

@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static 'cssF/pProizvoda.css' %}" />
+    <link rel="icon" href="{% static 'slike/tehnomanija.jpg' %}" />
+
+    <title>TehnoCena | PONUDE</title>
+  </head>
+  <body>
+    <div class="navigacioniMeni">
+      <div style="display: flex; align-items: center; gap: 0.4em">
+        <img
+          src="{% static 'slike/tehnomanija.jpg' %}"
+          style="border-radius: 30px"
+        />
+        <a href="/" style="text-decoration: none; color: inherit"
+          ><h2 class="nmH2">TehnoCena</h2></a
+        >
+      </div>
+      <div style="display: flex; gap: 10px">
+        <img src="{% static 'slike/instagram(1).png' %}" />
+        <img src="{% static 'slike/facebook.png' %}" />
+        <img
+          src="{% static 'slike/whatsapp.png' %}"
+          style="color: aqua; fill: red"
+        />
+        <img src="{% static 'slike/linkedin.png' %}" />
+      </div>
+    </div>
+    <div class="glavniDeo">
+      <h2
+        style="
+          color: rgba(34, 32, 32, 0.862);
+          margin-bottom: 0;
+          font-size: 1.3em;
+          text-align: center;
+          margin-top: 1.3em;
+          margin-bottom: 1.3em;
+        "
+      >
+        TehnoCena - Najbolje Ponude
+      </h2>
+      <div
+        class="containerP"
+        
+      >
+        {% for proizvod in proizvodi %}
+        <div class="proizvod" onclick="pronadjiUcitan('{{proizvod.LinkProizvoda}}')">
+          
+          <p class="prNaslovT">TEHNOMANIJA</p>
+          <div
+            style="display: flex; flex-direction: column; align-items: center"
+          >
+            <img src="{{proizvod.LinkThumbnaila}}" />
+          </div>
+          <p class="imeP">{{proizvod.ImeProizvoda}}</p>
+          <div class="prCena">
+            <s><p class="cena">{{proizvod.StCena}}</p></s>
+            <p class="cena" style="font-size: 1.3em; color: black">
+              {{proizvod.Cena}}
+            </p>
+          </div>
+        </div>
+
+        {% endfor %}
+      </div>
+    </div>
+    <br /><br />
+    <div
+      class="oAplikaciji"
+      style="
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      "
+    >
+      <div
+        style="
+          width: 70%;
+          margin-top: 1em;
+          padding: 1em;
+          display: flex;
+
+          border: rgb(217, 217, 218) 1px groove;
+          border-radius: 0.5em;
+        "
+      >
+        <p style="margin: 0; font-size: 1.2em; font-weight: bold">
+          TehnoCena: Uštedite novac uz pažljivo odabrane ponude
+        </p>
+      </div>
+      <div
+        style="
+          width: 70%;
+          margin-top: 1em;
+          display: flex;
+          justify-content: flex-start;
+          flex-direction: column;
+          align-items: center;
+        "
+      >
+        <div class="oAP">
+          <p>
+            Želite da prođete povoljno? Pogledajte aktuelne ponude i iskoristite
+            popuste dok traju!
+          </p>
+          <br />
+          <p class="oAP-T">Zašto koristiti TehnoCenu ?</p>
+
+          <ul style="display: flex; flex-direction: column; gap: 0.3em">
+            <li>
+              Proverene ponude: Rad našeg Scraper-a se proverava svakodnevno od
+              strane našeg tima!
+            </li>
+            <li>
+              Možete da utvrdite da li je "Black Friday" zaista Black Friday.
+            </li>
+            <li><b>Utvrdite pod kojima uslovima se cene zaista menjaju.</b></li>
+          </ul>
+        </div>
+
+        <br />
+      </div>
+    </div>
+    <div class="cFooter" style="margin-top: 4em">
+      <div class="footer">
+        <div style="display: flex; align-items: center; gap: 0.4em">
+          <img
+            src="{% static 'slike/tehnomanija.jpg' %}"
+            style="border-radius: 30px"
+          />
+          <a href="/" style="text-decoration: none; color: inherit"
+            ><h2 class="nmH2">TehnoCena</h2></a
+          >
+        </div>
+        <div class="textFooter">
+          <div class="NaptextFooter">
+            <p style="margin: 0.5em">NAPOMENA</p>
+          </div>
+          <p style="font-size: 0.8em">
+            *Cena, troškovi dostave i ponuda mogu zavisiti od lokacije i tipa
+            naloga. Ponude objavljene ovde su samo u informativne svrhe i
+            korisnik koji izvršava transakciju treba pažljivo da pročita
+            informacije i uslove i odredbe ponude na veb-sajtu/prodavnici
+            stvarne ponude pre nego što kreira bilo kakvu transakciju. Ponude
+            objavljene ovde su samo informacije i ne predstavljaju nikakvo
+            zakonsko ugovorno pravo za korisnika i korisnik ih ne može koristiti
+            u pravne svrhe. Svi logotipi i nazivi brendova su vlasništvo
+            njihovih uvaženih vlasnika. Pročitajte celokupno odricanje
+            odgovornosti. Ako odlučite da koristite neke od linkova koji se
+            nalaze u sadržaju na ovom sajtu za bilo kakve radnje na trgovačkoj
+            platformi, to isključivo vršite na sopstveni rizik.
+          </p>
+        </div>
+      </div>
+      <div class="pFooter">
+        <p style="margin: 0; text-align: center">
+          © 2025 TehnoCena. Sva prava zadržana.
+        </p>
+      </div>
+    </div>
+
+    <script src="{% static 'index.js' %}"></script>
+  </body>
+</html>
